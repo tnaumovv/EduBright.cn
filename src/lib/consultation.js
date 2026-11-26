@@ -7,9 +7,10 @@ export const validationRules = {
   },
   phone: {
     required: 'Укажите номер телефона.',
-    validate: (value) =>
-      value.replace(/\D/g, '').length >= 6 ||
-      'Укажите корректный номер телефона.',
+    validate: (value) => {
+      const digits = value.replace(/\D/g, '').length
+      return (digits >= 6 && digits <= 15) || 'Укажите корректный номер телефона.'
+    },
     maxLength: { value: 40, message: 'Проверьте номер телефона.' },
   },
   email: {
@@ -36,6 +37,12 @@ export async function sendConsultation(form, request = fetch) {
     throw new Error('Проверьте подключение и попробуйте ещё раз.')
   }
   const result = await response.json().catch(() => ({}))
+  const statusErrors = {
+    429: 'Слишком много попыток отправки. Подождите 10 минут и попробуйте ещё раз.',
+    403: 'Не удалось подтвердить отправку. Обновите страницу и попробуйте ещё раз.',
+    503: 'Сервис временно недоступен. Попробуйте позднее.',
+  }
+  if (!response.ok && statusErrors[response.status]) throw new Error(statusErrors[response.status])
   if (!response.ok || result.success !== true) {
     const allowed = [
       'Сервис временно недоступен. Попробуйте позднее.',

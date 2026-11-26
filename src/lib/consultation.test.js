@@ -5,10 +5,8 @@ import { sendConsultation, validationRules } from './consultation.js'
 test('contact validation rejects blanks and accepts formatted phone numbers', () => {
   assert.equal(validationRules.name.validate('   '), 'Укажите ваше ФИО.')
   assert.equal(validationRules.phone.validate('+7 (700) 123-45-67'), true)
-  assert.equal(
-    validationRules.phone.validate('123'),
-    'Укажите корректный номер телефона.',
-  )
+  assert.notEqual(validationRules.phone.validate('1234567890123456'), true)
+  assert.equal(validationRules.phone.validate('123'), 'Укажите корректный номер телефона.')
   assert.equal(validationRules.email.validate(' student@example.com '), true)
   assert.equal(
     validationRules.email.validate('student@'),
@@ -73,4 +71,23 @@ test('malformed responses and network failures remain retryable failures', async
     }),
     /Проверьте подключение/,
   )
+})
+
+test('rate limits and browser verification failures explain how to retry even with HTML firewall responses', async () => {
+  for (const [status, expected] of [
+    [429, /10 минут/],
+    [403, /Обновите страницу/],
+    [503, /позднее/],
+  ]) {
+    await assert.rejects(
+      sendConsultation({}, async () => ({
+        ok: false,
+        status,
+        json: async () => {
+          throw new Error('HTML firewall response')
+        },
+      })),
+      expected,
+    )
+  }
 })

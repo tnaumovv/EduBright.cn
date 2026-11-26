@@ -1,11 +1,7 @@
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { CheckCircle2, LoaderCircle, ShieldCheck } from 'lucide-react'
-import {
-  initialForm,
-  validationRules,
-  sendConsultation,
-} from '../lib/consultation'
+import { initialForm, validationRules, sendConsultation } from '../lib/consultation'
 import Button from './ui/Button'
 
 const fields = [
@@ -69,6 +65,16 @@ export default function ConsultationForm() {
           if (status.type !== 'idle') setStatus({ type: 'idle', text: '' })
         }}
       >
+        <div hidden aria-hidden="true">
+          <label htmlFor="consult-website">Website</label>
+          <input
+            id="consult-website"
+            type="text"
+            tabIndex={-1}
+            autoComplete="off"
+            {...register('website')}
+          />
+        </div>
         {fields.map((field) => (
           <div className="form-field" key={field.name}>
             <label htmlFor={`consult-${field.name}`}>{field.label}</label>
@@ -79,9 +85,7 @@ export default function ConsultationForm() {
               placeholder={field.placeholder}
               maxLength={field.maxLength}
               aria-invalid={Boolean(errors[field.name])}
-              aria-describedby={
-                errors[field.name] ? `error-${field.name}` : undefined
-              }
+              aria-describedby={errors[field.name] ? `error-${field.name}` : undefined}
               aria-required="true"
               {...register(field.name, validationRules[field.name])}
             />
@@ -124,9 +128,7 @@ export default function ConsultationForm() {
             className={`form-status form-status--${status.type}`}
             role={status.type === 'error' ? 'alert' : 'status'}
           >
-            {status.type === 'success' && (
-              <CheckCircle2 size={18} aria-hidden="true" />
-            )}
+            {status.type === 'success' && <CheckCircle2 size={18} aria-hidden="true" />}
             {status.text}
           </p>
         )}
