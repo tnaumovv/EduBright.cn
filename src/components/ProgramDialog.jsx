@@ -35,7 +35,16 @@ export default function ProgramDialog({ program }) {
           <p className="eyebrow">{program.category}</p>
           <Dialog.Title>{program.title}</Dialog.Title>
           <Dialog.Description>{program.description}</Dialog.Description>
-          <ul>
+          <dl className="program-facts">
+            {program.facts.map((fact) => (
+              <div key={fact.label}>
+                <dt>{fact.label}</dt>
+                <dd>{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <h3 className="dialog-inclusions-title">Как мы поможем</h3>
+          <ul className="dialog-inclusions">
             {program.items.map((item) => (
               <li key={item}>
                 <Check size={17} aria-hidden="true" />
@@ -43,6 +52,10 @@ export default function ProgramDialog({ program }) {
               </li>
             ))}
           </ul>
+          <p className="dialog-budget-note">
+            Обсудим бюджет обучения, проживания и повседневных расходов.
+            Стоимость уточним для выбранной программы.
+          </p>
           <Dialog.Close asChild>
             <Button
               onClick={() => {

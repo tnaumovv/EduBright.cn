@@ -14,6 +14,7 @@ export default function useNavigationState() {
         'universities',
         'china',
         'services',
+        'student-story',
         'faq',
         'consultation',
       ].find((id) => {

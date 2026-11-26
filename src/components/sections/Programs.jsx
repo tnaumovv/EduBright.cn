@@ -48,6 +48,11 @@ export default function Programs() {
                       <p className="program-category">{program.category}</p>
                       <h3>{program.title}</h3>
                       <p className="program-summary">{program.summary}</p>
+                      <ul className="program-highlights" aria-label="Параметры программы">
+                        {program.highlights.map((highlight) => (
+                          <li key={highlight}>{highlight}</li>
+                        ))}
+                      </ul>
                       <Dialog.Trigger asChild>
                         <Button
                           variant="glass"

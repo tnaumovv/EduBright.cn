@@ -15,8 +15,9 @@ export default function Footer() {
         <nav className="footer-nav" aria-label="Дополнительная навигация">
           <span className="footer-label">Ваш путь</span>
           <div className="footer-links">
-            <a href="#universities">Направления обучения</a>
-            <a href="#services">Этапы сопровождения</a>
+            <a href="#universities">Программы</a>
+            <a href="#services">Сопровождение</a>
+            <a href="#student-story">Истории студентов</a>
             <a href="#consultation">Консультация</a>
           </div>
         </nav>

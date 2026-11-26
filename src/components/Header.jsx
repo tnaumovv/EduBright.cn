@@ -73,7 +73,8 @@ export default function Header() {
             href="#consultation"
             variant={active === 'consultation' ? 'navy' : 'primary'}
           >
-            Консультация
+            <span className="header-consult-full">Консультация</span>
+            <span className="header-consult-short">Заявка</span>
           </Button>
           <Dialog.Root open={open} onOpenChange={setOpen}>
             <Dialog.Trigger asChild>
