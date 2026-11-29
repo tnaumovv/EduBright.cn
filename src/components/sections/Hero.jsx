@@ -1,11 +1,53 @@
-import { useRef } from 'react'
-import { useInView, useReducedMotion } from 'motion/react'
+import { useEffect, useRef, useState } from 'react'
 import Button from '../ui/Button'
+
+const FAST_SCROLL_PX_PER_MS = 2.6
+const MAX_SCROLL_SAMPLE_GAP_MS = 120
+const LEAF_BURST_MS = 4800
 
 export default function Hero() {
   const heroRef = useRef(null)
-  const inView = useInView(heroRef, { amount: 0.5 })
-  const reducedMotion = useReducedMotion()
+  const [leavesFalling, setLeavesFalling] = useState(false)
+
+  useEffect(() => {
+    const hero = heroRef.current
+    const motionAllowed = window.matchMedia('(prefers-reduced-motion: no-preference)')
+    let lastY = Math.max(0, window.scrollY)
+    let lastTime = performance.now()
+    let upwardSpeed = 0
+    let burstTimer = null
+
+    function onScroll() {
+      const now = performance.now()
+      const y = Math.max(0, window.scrollY)
+      const distanceUp = lastY - y
+      const elapsed = now - lastTime
+      lastY = y
+      lastTime = now
+
+      // An isolated jump or a change of direction is not a fast scroll.
+      if (distanceUp <= 0 || elapsed > MAX_SCROLL_SAMPLE_GAP_MS) {
+        upwardSpeed = 0
+        return
+      }
+
+      upwardSpeed = (upwardSpeed + distanceUp / Math.max(8, elapsed)) / 2
+      if (!motionAllowed.matches || burstTimer !== null || upwardSpeed < FAST_SCROLL_PX_PER_MS) return
+      if (hero.getBoundingClientRect().bottom < window.innerHeight / 2) return
+
+      setLeavesFalling(true)
+      burstTimer = window.setTimeout(() => {
+        burstTimer = null
+        setLeavesFalling(false)
+      }, LEAF_BURST_MS)
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.clearTimeout(burstTimer)
+    }
+  }, [])
 
   return (
     <section ref={heroRef} className="screen-section landing-hero" id="home" aria-labelledby="hero-title">
@@ -18,7 +60,7 @@ export default function Hero() {
           fetchpriority="high"
         />
       </div>
-      {inView && !reducedMotion && (
+      {leavesFalling && (
         <div className="landing-hero-leaves" aria-hidden="true">
           {Array.from({ length: 8 }, (_, index) => <span key={index} />)}
         </div>
