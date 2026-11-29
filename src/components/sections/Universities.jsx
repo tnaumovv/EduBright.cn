@@ -1,3 +1,5 @@
+import Reveal from '../ui/Reveal'
+
 const universities = [
   { id: 'zjut', name: 'Zhejiang University of Technology' },
   { id: 'zufe', name: 'Zhejiang University of Finance and Economics' },
@@ -9,20 +11,23 @@ const universities = [
 
 export default function Universities() {
   return (
-    <section className="landing-university-band" aria-labelledby="university-band-title">
-      <div className="container landing-university-layout">
-        <div className="landing-university-intro">
-          <h2 id="university-band-title">Университеты Китая</h2>
-          <p>Примеры вузов, которые можно рассмотреть при поступлении.</p>
-        </div>
-        <ul className="landing-university-list">
-          {universities.map((university) => (
-            <li className={`landing-university-logo landing-university-logo--${university.id}`} key={university.id}>
-              <img src={`/assets/universities/${university.id}.png`} alt="" width="240" height="80" loading="lazy" />
-              <span lang="en">{university.name}</span>
-            </li>
+    <section className="university-band" aria-labelledby="university-band-title">
+      <Reveal className="container">
+        <h2 id="university-band-title">Университеты для вашего будущего</h2>
+      </Reveal>
+      <div className="university-marquee" tabIndex={0} aria-label="Университеты Китая. Фокус на ленте приостанавливает движение.">
+        <div className="university-track">
+          {[0, 1].map((copy) => (
+            <ul className="university-list" key={copy} aria-hidden={copy === 1 ? true : undefined}>
+              {universities.map((university) => (
+                <li className={`university-logo university-logo--${university.id}`} key={university.id}>
+                  <img src={`/assets/universities/${university.id}.png`} alt="" width="240" height="80" loading="lazy" />
+                  <span>{university.name}</span>
+                </li>
+              ))}
+            </ul>
           ))}
-        </ul>
+        </div>
       </div>
     </section>
   )

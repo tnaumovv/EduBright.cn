@@ -1,34 +1,69 @@
+import { MessagesSquare, GraduationCap } from 'lucide-react'
 import ConsultationForm from '../ConsultationForm'
 import Reveal from '../ui/Reveal'
+import SectionBackdrop from '../SectionBackdrop'
 
 export default function Consultation() {
   return (
     <section
-      className="screen-section landing-consultation"
+      className="screen-section consultation"
       id="consultation"
       aria-labelledby="consultation-title"
     >
-      <div className="landing-consultation-decoration" aria-hidden="true">
-        <img
-          src="/assets/education-library.webp"
-          alt=""
-          width="1400"
-          height="1050"
-          loading="lazy"
-          decoding="async"
-        />
+      <div className="consultation-decoration" aria-hidden="true">
+        <span />
+        <span />
       </div>
-      <div className="container landing-consultation-layout">
-        <Reveal className="landing-consultation-copy">
-          <h2 id="consultation-title">
-            Обсудим ваше <span>поступление.</span>
-          </h2>
-          <p className="landing-consultation-lead">
-            Расскажите, что хотите изучать. Подскажем подходящие программы и
-            поможем понять, с чего начать.
-          </p>
-        </Reveal>
-        <Reveal className="landing-consultation-form-wrap" delay={0.08}>
+      <SectionBackdrop variant="consultation" />
+      <div className="container consultation-layout">
+        <div className="consultation-copy">
+          <Reveal>
+            <p className="eyebrow">Ваш следующий шаг</p>
+            <h2 id="consultation-title">
+              Большие планы
+              <br />
+              начинаются
+              <br />
+              <span>с разговора.</span>
+            </h2>
+            <p className="consultation-lead">
+              Расскажите о своей цели, а мы подскажем подходящие программы и
+              дальнейшие шаги.
+            </p>
+          </Reveal>
+          <Reveal className="consultation-visual" delay={0.12}>
+            <img
+              className="consultation-main-photo"
+              src="/assets/education-library.webp"
+              alt="Светлая библиотека, где студенты работают за учебными столами"
+              loading="lazy"
+              width="1000"
+              height="600"
+            />
+            <div className="consultation-photo-small">
+              <img
+                src="/assets/program-chinese.webp"
+                alt="Архитектура Шанхая"
+                loading="lazy"
+                width="400"
+                height="400"
+              />
+              <span>
+                <GraduationCap size={18} />
+                Новые горизонты
+              </span>
+            </div>
+            <div className="conversation-tag">
+              <MessagesSquare size={18} />
+              <span>
+                Ваши планы.
+                <br />
+                <strong>Наша поддержка.</strong>
+              </span>
+            </div>
+          </Reveal>
+        </div>
+        <Reveal className="consultation-form-wrap" delay={0.08}>
           <ConsultationForm />
         </Reveal>
       </div>
