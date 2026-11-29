@@ -1,8 +1,14 @@
+import { useRef } from 'react'
+import { useInView, useReducedMotion } from 'motion/react'
 import Button from '../ui/Button'
 
 export default function Hero() {
+  const heroRef = useRef(null)
+  const inView = useInView(heroRef, { amount: 0.5 })
+  const reducedMotion = useReducedMotion()
+
   return (
-    <section className="screen-section landing-hero" id="home" aria-labelledby="hero-title">
+    <section ref={heroRef} className="screen-section landing-hero" id="home" aria-labelledby="hero-title">
       <div className="landing-hero-background" aria-hidden="true">
         <img
           src="/assets/hero-campus-morning.webp"
@@ -12,6 +18,11 @@ export default function Hero() {
           fetchpriority="high"
         />
       </div>
+      {inView && !reducedMotion && (
+        <div className="landing-hero-leaves" aria-hidden="true">
+          {Array.from({ length: 8 }, (_, index) => <span key={index} />)}
+        </div>
+      )}
       <div className="container landing-hero-content">
         <h1 id="hero-title">
           Учёба в Китае.<br />

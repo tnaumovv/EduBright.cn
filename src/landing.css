@@ -1,8 +1,69 @@
 #main-content {
   --body: 'Onest', system-ui, sans-serif;
   --display: var(--body);
+  --landing-gradient-space: ;
+  --landing-section-fade: clamp(1.75rem, 5vw, 5.5rem);
+  --landing-gallery-surface: #faf8f3;
   font-family: var(--body);
   font-size-adjust: from-font;
+}
+
+@supports (background: linear-gradient(to bottom in oklab, white, black)) {
+  #main-content {
+    --landing-gradient-space: in oklab;
+  }
+}
+
+#main-content > .university-band {
+  border-block-end-color: transparent;
+}
+
+#main-content > :is(.china-gallery, .journey, .student-story, .faq, .consultation) {
+  background-image: linear-gradient(
+    to bottom var(--landing-gradient-space),
+    var(--landing-previous-surface),
+    transparent
+  );
+  background-position: top;
+  background-size: 100% var(--landing-section-fade);
+  background-repeat: no-repeat;
+}
+
+#main-content > .china-gallery {
+  --landing-previous-surface: var(--surface);
+  background-color: var(--landing-gallery-surface);
+}
+
+#main-content > .journey {
+  --landing-previous-surface: var(--landing-gallery-surface);
+}
+
+#main-content > .student-story {
+  --landing-previous-surface: var(--soft);
+}
+
+#main-content > .faq {
+  --landing-previous-surface: var(--background);
+}
+
+#main-content > .consultation {
+  --landing-previous-surface: var(--surface);
+  --landing-section-fade: clamp(3.25rem, 8vw, 8.5rem);
+  padding-block-start: max(4.75rem, calc(var(--landing-section-fade) + 1.5rem));
+}
+
+#main-content > .consultation::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 0;
+  block-size: var(--landing-section-fade);
+  background: linear-gradient(to bottom var(--landing-gradient-space), transparent, var(--navy-deep));
+  pointer-events: none;
+}
+
+#main-content + .site-footer {
+  border-block-start-color: transparent;
 }
 
 .screen-section.landing-hero {
@@ -33,12 +94,16 @@
   position: absolute;
   inset: 0;
   background:
+    linear-gradient(to bottom var(--landing-gradient-space), transparent, var(--surface))
+      center bottom / 100% clamp(4rem, 10vw, 10rem) no-repeat,
     radial-gradient(ellipse at 0% 85%, #d91e2e18, transparent 52%),
     radial-gradient(ellipse at 50% 38%, #fcfcfaca, #fcfcfa55 42%, transparent 72%),
     linear-gradient(180deg, var(--background), #fcfcfaaa 42%, transparent 77%);
 }
 
 .landing-hero-content {
+  position: relative;
+  z-index: 1;
   inline-size: min(68rem, calc(100% - 3rem));
 }
 
@@ -85,6 +150,135 @@
   background: var(--navy);
 }
 
+.landing-hero-leaves {
+  display: none;
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .landing-hero-leaves {
+    display: block;
+  }
+
+  .landing-hero-leaves span {
+    --leaf-size: 1.15rem;
+    --leaf-edge: #aa611f;
+    --leaf-light: #deb15e;
+    --leaf-drift: 2.75rem;
+    --leaf-delay: 0s;
+    --leaf-turn: 20deg;
+    position: absolute;
+    inset-block-start: -1.25rem;
+    inset-inline-start: var(--leaf-x);
+    inline-size: var(--leaf-size);
+    aspect-ratio: 1.45;
+    border-radius: 80% 5% 78% 10%;
+    background: linear-gradient(145deg, var(--leaf-light), var(--leaf-edge));
+    opacity: 0;
+    animation: landing-leaf-fall 4.25s var(--leaf-delay) linear both;
+  }
+
+  .landing-hero-leaves span::after {
+    content: '';
+    position: absolute;
+    inset: 52% 8% auto;
+    block-size: 1px;
+    transform: rotate(-27deg);
+    background: #743d146b;
+  }
+
+  .landing-hero-leaves span:nth-child(1) {
+    --leaf-x: 7%;
+    --leaf-delay: -1.4s;
+    --leaf-size: 1.55rem;
+  }
+
+  .landing-hero-leaves span:nth-child(2) {
+    --leaf-x: 15%;
+    --leaf-delay: -0.6s;
+    --leaf-drift: -2.5rem;
+    --leaf-edge: #9a4b21;
+    --leaf-light: #c97e32;
+    --leaf-turn: -50deg;
+  }
+
+  .landing-hero-leaves span:nth-child(3) {
+    --leaf-x: 83%;
+    --leaf-delay: -1.05s;
+    --leaf-drift: -3rem;
+    --leaf-size: 1.4rem;
+    --leaf-turn: 65deg;
+  }
+
+  .landing-hero-leaves span:nth-child(4) {
+    --leaf-x: 93%;
+    --leaf-delay: 0.5s;
+    --leaf-drift: -2rem;
+    --leaf-edge: #86661f;
+    --leaf-light: #d9be67;
+  }
+
+  .landing-hero-leaves span:nth-child(5) {
+    --leaf-x: 5%;
+    --leaf-delay: 0.35s;
+    --leaf-size: 0.75rem;
+    --leaf-turn: 55deg;
+  }
+
+  .landing-hero-leaves span:nth-child(6) {
+    --leaf-x: 27%;
+    --leaf-delay: -0.8s;
+    --leaf-drift: -4rem;
+    --leaf-size: 0.85rem;
+  }
+
+  .landing-hero-leaves span:nth-child(7) {
+    --leaf-x: 73%;
+    --leaf-delay: 0.1s;
+    --leaf-drift: 4rem;
+    --leaf-size: 0.9rem;
+    --leaf-edge: #914122;
+    --leaf-light: #cb833b;
+  }
+
+  .landing-hero-leaves span:nth-child(8) {
+    --leaf-x: 97%;
+    --leaf-delay: -1.2s;
+    --leaf-drift: -4rem;
+    --leaf-turn: 85deg;
+    --leaf-size: 0.8rem;
+  }
+}
+
+@keyframes landing-leaf-fall {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(var(--leaf-turn)) scaleX(0.8);
+    opacity: 0;
+  }
+  17% {
+    opacity: 0.82;
+  }
+  32% {
+    transform: translate3d(calc(var(--leaf-drift) * 0.65), 26svh, 0)
+      rotate(calc(var(--leaf-turn) + 40deg)) scaleX(0.48);
+  }
+  63% {
+    transform: translate3d(calc(var(--leaf-drift) * 0.25), 53svh, 0)
+      rotate(calc(var(--leaf-turn) + 114deg)) scaleX(1);
+  }
+  79% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate3d(var(--leaf-drift), 85svh, 0)
+      rotate(calc(var(--leaf-turn) + 190deg)) scaleX(0.66);
+    opacity: 0;
+  }
+}
+
 @media (max-width: 45rem) {
   .screen-section.landing-hero {
     padding-block: clamp(7.5rem, 14svh, 9rem) clamp(8rem, 22svh, 12rem);
@@ -96,6 +290,10 @@
 
   .landing-hero-background img {
     object-position: 57% bottom;
+  }
+
+  .landing-hero-leaves span:nth-child(n + 6) {
+    display: none;
   }
 }
 
