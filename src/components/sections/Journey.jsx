@@ -4,67 +4,57 @@ import { ArrowUpRight, Check } from 'lucide-react'
 import useMobileTabScroll from '../../hooks/useMobileTabScroll'
 import { journeySteps } from '../../data/content'
 import Reveal from '../ui/Reveal'
-import SectionBackdrop from '../SectionBackdrop'
 
 export default function Journey() {
   const [step, setStep] = useState(journeySteps[0].id)
   const scrollToPanel = useMobileTabScroll()
   return (
     <section
-      className="screen-section journey"
+      className="screen-section landing-journey"
       id="services"
       aria-labelledby="journey-title"
     >
-      <SectionBackdrop variant="journey" />
       <div className="container">
-        <Reveal className="section-heading">
-          <div>
-            <p className="eyebrow">Рядом на каждом этапе</p>
-            <h2 id="journey-title">
-              Большая цель. <span>Понятные шаги.</span>
-            </h2>
-          </div>
-          <p>
-            От выбора программы до первых дней
-            <br className="desktop-break" /> в Китае — пройдём этот путь вместе.
-          </p>
+        <Reveal className="landing-section-heading landing-section-heading--split">
+          <h2 id="journey-title">Как мы помогаем с поступлением</h2>
+          <p>От выбора программы до первых дней в Китае. Выберите этап, чтобы узнать, что мы сделаем вместе.</p>
         </Reveal>
         <Reveal delay={0.1}>
           <Tabs.Root
-            className="journey-layout"
+            className="landing-journey-layout"
             value={step}
             onValueChange={setStep}
             orientation="vertical"
           >
             <Tabs.List
-              className="journey-steps"
+              className="landing-journey-steps"
               aria-label="Этапы сопровождения"
             >
               {journeySteps.map((item, index) => (
                 <Tabs.Trigger
                   key={item.id}
                   value={item.id}
-                  className="journey-step"
+                  className="landing-journey-step"
                   onClick={scrollToPanel}
                 >
-                  <span className="step-number" aria-hidden="true">0{index + 1}</span>
-                  <span className="step-name">
+                  <span className="landing-step-number" aria-hidden="true">0{index + 1}</span>
+                  <span className="landing-step-name">
                     <strong>{item.label}</strong>
                     <small>{item.subtitle}</small>
                   </span>
-                  <ArrowUpRight className="step-arrow" size={18} aria-hidden="true" />
+                  <ArrowUpRight className="landing-step-arrow" size={18} aria-hidden="true" />
                 </Tabs.Trigger>
               ))}
             </Tabs.List>
-            <div className="journey-panels">
+            <div className="landing-journey-panels">
               {journeySteps.map((item) => (
                 <Tabs.Content
                   key={item.id}
                   value={item.id}
-                  className="journey-panel"
+                  className="landing-journey-panel"
                 >
-                  <div className="journey-panel-inner">
-                    <div className="journey-detail">
+                  <div className="landing-journey-panel-inner">
+                    <div className="landing-journey-detail">
                       <h3>{item.title}</h3>
                       <p>{item.description}</p>
                       <ul>
@@ -76,7 +66,7 @@ export default function Journey() {
                         ))}
                       </ul>
                     </div>
-                    <div className="journey-photo">
+                    <figure className="landing-journey-photo">
                       <img
                         src={item.image}
                         alt={item.alt}
@@ -84,11 +74,11 @@ export default function Journey() {
                         width="1200"
                         height="800"
                       />
-                      <span className="journey-photo-tag">
+                      <figcaption className="landing-journey-photo-tag">
                         <item.icon size={17} aria-hidden="true" />
                         {item.tag}
-                      </span>
-                    </div>
+                      </figcaption>
+                    </figure>
                   </div>
                 </Tabs.Content>
               ))}

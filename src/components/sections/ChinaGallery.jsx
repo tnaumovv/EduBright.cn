@@ -1,33 +1,35 @@
 import photos from '../../data/cities.json'
 import Reveal from '../ui/Reveal'
 
-const SCROLL_SECONDS = 24
-
 export default function ChinaGallery() {
   return (
-    <section className="screen-section china-gallery" id="china" aria-labelledby="china-title" style={{ '--gallery-duration': `${SCROLL_SECONDS}s` }}>
+    <section className="screen-section landing-china-gallery" id="china" aria-labelledby="china-title">
       <div className="container">
-        <Reveal className="china-copy">
-          <p className="eyebrow">Жизнь за пределами кампуса</p>
-          <h2 id="china-title">Откройте свой <span>Китай.</span></h2>
-          <p className="china-lead">
-            Огни Шанхая, улицы Пекина и новые места, которые станут частью вашей студенческой жизни.
-          </p>
+        <Reveal className="landing-section-heading landing-section-heading--split">
+          <h2 id="china-title">Китай за пределами кампуса</h2>
+          <p>Шумные мегаполисы, парки и тихие улицы. У каждого города свой ритм студенческой жизни.</p>
         </Reveal>
-      </div>
-      <div className="gallery-stage" tabIndex={0} aria-label="Фотографии Китая. Фокус на галерее приостанавливает движение.">
-        <div className="city-track">
-          {[0, 1].map((group) => (
-            <ul className="city-strip" key={group} aria-label={group === 0 ? 'Восемь фотографий Китая' : undefined} aria-hidden={group === 1 ? true : undefined}>
-              {photos.map((photo) => (
-                <li className="city-card" key={photo.id}>
-                  <img src={photo.image} alt={group === 0 ? photo.alt : ''} width="250" height="328" loading="eager" decoding="async" draggable="false" style={{ objectPosition: photo.position }} />
-                  <div className="city-caption"><span>{photo.name}</span><small aria-hidden="true">{photo.han}</small></div>
-                </li>
-              ))}
-            </ul>
+        <ul className="landing-city-strip">
+          {photos.map((photo) => (
+            <li key={photo.id}>
+              <figure className="landing-city-card">
+                <img
+                  src={photo.image}
+                  alt={photo.alt}
+                  width={photo.width}
+                  height={photo.height}
+                  loading="lazy"
+                  decoding="async"
+                  style={{ objectPosition: photo.position }}
+                />
+                <figcaption className="landing-city-caption">
+                  <span>{photo.name}</span>
+                  <small lang="zh">{photo.han}</small>
+                </figcaption>
+              </figure>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   )

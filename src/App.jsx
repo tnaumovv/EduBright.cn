@@ -22,10 +22,10 @@ export default function App() {
       <Header />
       <main id="main-content">
         <Hero />
-        <Universities />
         <Programs />
-        <ChinaGallery />
+        <Universities />
         <Journey />
+        <ChinaGallery />
         <StudentStory />
         <FAQ />
         <Consultation />

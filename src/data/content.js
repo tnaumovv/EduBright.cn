@@ -22,6 +22,8 @@ export const programs = [
     title: 'Китайский язык',
     category: 'Языковая программа',
     image: '/assets/program-chinese.webp',
+    imageWidth: 1200,
+    imageHeight: 800,
     alt: 'Традиционная архитектура храма Цзинъань в Шанхае',
     caption: 'Язык открывает новый мир',
     summary:
@@ -46,6 +48,8 @@ export const programs = [
     title: 'Подготовка к HSK',
     category: 'Подготовка к экзамену',
     image: '/assets/program-hsk.webp',
+    imageWidth: 801,
+    imageHeight: 1200,
     alt: 'Рука с ручкой и учебные заметки на рабочем столе',
     caption: 'Каждый день — ближе к цели',
     summary:
@@ -70,6 +74,8 @@ export const programs = [
     title: 'Бакалавриат в Китае',
     category: 'Высшее образование',
     image: '/assets/education-campus.webp',
+    imageWidth: 1400,
+    imageHeight: 1050,
     alt: 'Университетский кампус Сямэня с газоном и учебными корпусами',
     caption: 'Новая глава вашего образования',
     summary:

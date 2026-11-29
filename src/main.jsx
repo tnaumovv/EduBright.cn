@@ -3,6 +3,8 @@ import { createRoot } from 'react-dom/client'
 import { initBotId } from 'botid/client/core'
 import App from './App'
 import './styles.css'
+import './onest.css'
+import './landing.css'
 import './tailwind.css'
 
 initBotId({
