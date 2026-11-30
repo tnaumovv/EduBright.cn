@@ -544,6 +544,48 @@ svg {
   color: var(--navy);
 }
 
+.account-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.account-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 9px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.account-links a:hover {
+  background: var(--soft);
+}
+
+.account-links .account-register {
+  border-color: var(--line);
+  background: #ffffffa6;
+}
+
+.account-links .account-register:hover {
+  background: var(--surface);
+}
+
+.header-account {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.auth-loading {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+}
+
 .header-consult {
   min-height: 48px !important;
   padding: 7px 8px 7px 18px !important;
@@ -2286,12 +2328,18 @@ svg {
   color: var(--red);
 }
 
-.mobile-menu nav {
+.mobile-menu-account {
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block-end: 12px;
+}
+
+.mobile-site-nav {
   display: grid;
   margin-bottom: 23px;
 }
 
-.mobile-menu nav a {
+.mobile-site-nav a {
   display: flex;
   align-items: center;
   gap: 16px;
@@ -2301,12 +2349,12 @@ svg {
   min-height: 72px;
 }
 
-.mobile-menu nav a span {
+.mobile-site-nav a span {
   color: var(--red);
   font-size: 14px;
 }
 
-.mobile-menu nav a[aria-current] {
+.mobile-site-nav a[aria-current] {
   color: var(--red);
 }
 
@@ -3277,11 +3325,38 @@ svg {
   .city-card { scroll-snap-align: center; }
 }
 
+@media (width > 1100px) {
+  .site-header .header-inner {
+    gap: 10px;
+  }
+  .desktop-nav a {
+    padding-inline: 8px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+}
+
+@media (1100px < width < 1200px) {
+  .header-consult {
+    min-height: 44px !important;
+    padding: 8px 14px !important;
+    font-size: 14px !important;
+  }
+  .header-consult-full,
+  .header-consult .button-arrow {
+    display: none;
+  }
+  .header-consult-short {
+    display: inline;
+  }
+}
+
 @media (max-width: 1100px) {
   .site-header {
     width: min(1240px, calc(100% - 40px));
   }
-  .desktop-nav {
+  .desktop-nav,
+  .header-account {
     display: none;
   }
   .site-header .header-inner {

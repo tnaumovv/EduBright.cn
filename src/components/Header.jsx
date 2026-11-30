@@ -5,13 +5,14 @@ import { Menu, X } from 'lucide-react'
 import { navigation } from '../data/content'
 import useNavigationState from '../hooks/useNavigationState'
 import Button from './ui/Button'
+import { AUTH_PATHS } from '../lib/auth'
 import { goToSection } from '../lib/navigation'
 
-export function Brand({ light = false }) {
+export function Brand({ light = false, href = '#home' }) {
   return (
     <a
       className={`brand ${light ? 'brand--light' : ''}`}
-      href="#home"
+      href={href}
       aria-label="EduBright — главная"
     >
       <span className="brand-symbol">
@@ -23,6 +24,17 @@ export function Brand({ light = false }) {
         <em>STUDY IN CHINA</em>
       </span>
     </a>
+  )
+}
+
+function AccountLinks({ className, onNavigate }) {
+  return (
+    <nav className={`account-links ${className}`} aria-label="Аккаунт">
+      <a href={AUTH_PATHS.login} onClick={onNavigate}>Войти</a>
+      <a className="account-register" href={AUTH_PATHS.register} onClick={onNavigate}>
+        Зарегистрироваться
+      </a>
+    </nav>
   )
 }
 
@@ -67,6 +79,7 @@ export default function Header() {
               </a>
             ))}
           </nav>
+          <AccountLinks className="header-account" />
           <Button
             className="header-consult"
             as="a"
@@ -102,7 +115,8 @@ export default function Header() {
                     </button>
                   </Dialog.Close>
                 </div>
-                <nav aria-label="Мобильная навигация">
+                <AccountLinks className="mobile-menu-account" onNavigate={() => setOpen(false)} />
+                <nav className="mobile-site-nav" aria-label="Мобильная навигация">
                   {navigation.map((item, index) => (
                     <a
                       key={item.id}
