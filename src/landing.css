@@ -77,22 +77,6 @@
   letter-spacing: -0.04em;
 }
 
-.meadow-cta.button {
-  margin-top: clamp(1.4rem, 3vw, 2.35rem);
-  background: var(--surface);
-  color: var(--navy);
-  box-shadow: 0 3px 16px #0b1e3621;
-}
-
-.meadow-cta .button-arrow {
-  background: var(--red);
-  color: white;
-}
-
-.meadow-cta.button:hover {
-  background: #f3f6fa;
-}
-
 .site-footer .footer-content {
   padding-block: 1.5rem;
 }

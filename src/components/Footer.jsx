@@ -1,6 +1,5 @@
 import { ArrowUpRight, Instagram } from 'lucide-react'
 import { Brand } from './Header'
-import Button from './ui/Button'
 
 export default function Footer() {
   return (
@@ -22,9 +21,6 @@ export default function Footer() {
         </div>
         <div className="meadow-invitation">
           <h2>Ваш путь <em>в Китай</em><br />начинается здесь.</h2>
-          <Button as="a" href="#consultation" className="meadow-cta">
-            Обсудить поступление
-          </Button>
         </div>
       </div>
       <div className="container footer-content">
