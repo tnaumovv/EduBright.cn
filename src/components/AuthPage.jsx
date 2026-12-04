@@ -422,14 +422,6 @@ export default function AuthPage({ screen }) {
 
   return (
     <div className="auth-screen">
-      <img
-        className="auth-scene"
-        src="/assets/auth-shanghai.jpg"
-        alt=""
-        width="1500"
-        height="938"
-        fetchPriority="high"
-      />
       <header className="auth-site-header">
         <Brand href="/" />
       </header>

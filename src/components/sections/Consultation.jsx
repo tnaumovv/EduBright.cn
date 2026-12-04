@@ -10,10 +10,6 @@ export default function Consultation() {
       id="consultation"
       aria-labelledby="consultation-title"
     >
-      <div className="consultation-decoration" aria-hidden="true">
-        <span />
-        <span />
-      </div>
       <SectionBackdrop variant="consultation" />
       <div className="container consultation-layout">
         <div className="consultation-copy">

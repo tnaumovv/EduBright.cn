@@ -17,32 +17,9 @@
   grid-template-rows: auto 1fr;
   min-height: 100vh;
   min-height: 100svh;
-  background: #c7def0;
+  background: var(--background);
   color: var(--navy);
   font: 400 15px/1.5 var(--display);
-}
-
-.auth-scene,
-.auth-screen::before {
-  position: absolute;
-  inset: 0;
-  inline-size: 100%;
-  block-size: 100%;
-  pointer-events: none;
-}
-
-.auth-scene {
-  z-index: -2;
-  object-fit: cover;
-  object-position: 50% 53%;
-}
-
-.auth-screen::before {
-  content: '';
-  z-index: -1;
-  background:
-    radial-gradient(ellipse at 0 0, #f5faffd9, #eff7ff00 42%),
-    linear-gradient(180deg, #f6faff14, #f6faff00 62%, #e0ecf732);
 }
 
 .auth-site-header {
@@ -63,18 +40,10 @@
 .auth-card {
   inline-size: min(100%, 404px);
   padding: 26px 31px 23px;
-  border: 1px solid #ffffffed;
+  border: 1px solid var(--line);
   border-radius: 27px;
-  background: #f9fbfe;
+  background: var(--surface);
   box-shadow: 0 18px 55px #183c6036, 0 2px 8px #183c6019, inset 0 1px 0 #ffffffd9;
-}
-
-@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .auth-card {
-    background: linear-gradient(175deg, #f3faffdf, #fbfdfff2 54%, #fffffffa);
-    -webkit-backdrop-filter: blur(19px);
-    backdrop-filter: blur(19px);
-  }
 }
 
 .auth-card-heading {
@@ -303,7 +272,6 @@
 }
 
 @media (max-width: 520px) {
-  .auth-scene { object-position: 18% 50%; }
   .auth-main { padding: 18px 13px 42px; }
   .auth-card { padding: 21px clamp(16px, 4.8vw, 25px) 19px; border-radius: 22px; }
 }

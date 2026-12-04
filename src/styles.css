@@ -60,7 +60,7 @@
   --red: #d91e2e;
   --red-hover: #b91625;
   --coral: #ff7a84;
-  --background: #fcfcfa;
+  --background: #fff;
   --surface: #fff;
   --soft: #eef2f6;
   --muted: #586779;
@@ -324,10 +324,6 @@ svg {
   left: 3%;
   top: auto;
   bottom: 8%;
-}
-
-.section-backdrop--consultation {
-  color: #ffffff20;
 }
 
 .section-backdrop--consultation .backdrop-symbol {
@@ -1098,7 +1094,7 @@ svg {
 /* A selectable journey replaces four static columns. */
 
 .journey {
-  background: var(--soft);
+  background: var(--background);
 }
 
 .journey-layout {
@@ -1625,8 +1621,8 @@ svg {
 }
 
 .consultation {
-  background: var(--navy);
-  color: white;
+  background: var(--background);
+  color: var(--navy);
 }
 
 .consultation:has(.field-error),
@@ -1661,7 +1657,7 @@ svg {
 }
 
 .consultation .eyebrow {
-  color: var(--coral);
+  color: var(--red);
 }
 
 .consultation-copy h2 {
@@ -1672,12 +1668,12 @@ svg {
 }
 
 .consultation-copy h2 span {
-  color: var(--coral);
+  color: var(--red);
 }
 
 .consultation-lead {
   max-width: 530px;
-  color: #bbcadd;
+  color: var(--muted);
   font-size: 17px;
   line-height: 1.8;
   margin-top: 22px;
@@ -1753,32 +1749,6 @@ svg {
 
 .conversation-tag strong {
   font-weight: 600;
-}
-
-.consultation-decoration {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: -1;
-  background: radial-gradient(ellipse at 0 100%, #d91e2e18, transparent 55%);
-}
-
-.consultation-decoration span {
-  position: absolute;
-  left: -220px;
-  bottom: -200px;
-  width: 560px;
-  height: 560px;
-  border-radius: 50%;
-  border: 1px solid #ffffff0c;
-}
-
-.consultation-decoration span + span {
-  left: -150px;
-  bottom: -130px;
-  width: 420px;
-  height: 420px;
 }
 
 .form-card {
@@ -3185,7 +3155,7 @@ svg {
 /* The repeated strip keeps the horizontal photo gallery moving seamlessly. */
 
 .china-gallery {
-  background: #faf8f3;
+  background: var(--background);
   overflow: hidden;
   min-height: auto;
   padding-block: 80px;

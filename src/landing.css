@@ -1,69 +1,12 @@
 #main-content {
   --body: 'Onest', system-ui, sans-serif;
   --display: var(--body);
-  --landing-gradient-space: ;
-  --landing-section-fade: clamp(1.75rem, 5vw, 5.5rem);
-  --landing-gallery-surface: #faf8f3;
   font-family: var(--body);
   font-size-adjust: from-font;
 }
 
-@supports (background: linear-gradient(to bottom in oklab, white, black)) {
-  #main-content {
-    --landing-gradient-space: in oklab;
-  }
-}
-
 #main-content > .university-band {
   border-block-end-color: transparent;
-}
-
-#main-content > :is(.china-gallery, .journey, .student-story, .faq, .consultation) {
-  background-image: linear-gradient(
-    to bottom var(--landing-gradient-space),
-    var(--landing-previous-surface),
-    transparent
-  );
-  background-position: top;
-  background-size: 100% var(--landing-section-fade);
-  background-repeat: no-repeat;
-}
-
-#main-content > .china-gallery {
-  --landing-previous-surface: var(--surface);
-  background-color: var(--landing-gallery-surface);
-}
-
-#main-content > .journey {
-  --landing-previous-surface: var(--landing-gallery-surface);
-}
-
-#main-content > .student-story {
-  --landing-previous-surface: var(--soft);
-}
-
-#main-content > .faq {
-  --landing-previous-surface: var(--background);
-}
-
-#main-content > .consultation {
-  --landing-previous-surface: var(--surface);
-  --landing-section-fade: clamp(3.25rem, 8vw, 8.5rem);
-  padding-block-start: max(4.75rem, calc(var(--landing-section-fade) + 1.5rem));
-}
-
-#main-content > .consultation::after {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: auto 0 0;
-  block-size: var(--landing-section-fade);
-  background: linear-gradient(to bottom var(--landing-gradient-space), transparent, var(--navy-deep));
-  pointer-events: none;
-}
-
-#main-content + .site-footer {
-  border-block-start-color: transparent;
 }
 
 .screen-section.landing-hero {
@@ -94,11 +37,11 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(to bottom var(--landing-gradient-space), transparent, var(--surface))
+    linear-gradient(to bottom, transparent, var(--surface))
       center bottom / 100% clamp(4rem, 10vw, 10rem) no-repeat,
     radial-gradient(ellipse at 0% 85%, #d91e2e18, transparent 52%),
-    radial-gradient(ellipse at 50% 38%, #fcfcfaca, #fcfcfa55 42%, transparent 72%),
-    linear-gradient(180deg, var(--background), #fcfcfaaa 42%, transparent 77%);
+    radial-gradient(ellipse at 50% 38%, #ffffffca, #ffffff55 42%, transparent 72%),
+    linear-gradient(180deg, var(--background), #ffffffaa 42%, transparent 77%);
 }
 
 .landing-hero-content {
