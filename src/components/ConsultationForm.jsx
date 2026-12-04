@@ -55,7 +55,7 @@ export default function ConsultationForm() {
     <div className="form-card">
       <div className="form-heading">
         <span className="form-kicker">ДАВАЙТЕ ПОЗНАКОМИМСЯ</span>
-        <h3>Получите консультацию</h3>
+        <h3>Получите <em className="heading-accent">консультацию</em></h3>
         <p>Расскажите о своей цели. Остальное обсудим вместе.</p>
       </div>
       <form

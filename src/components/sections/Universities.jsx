@@ -13,7 +13,9 @@ export default function Universities() {
   return (
     <section className="university-band" aria-labelledby="university-band-title">
       <Reveal className="container">
-        <h2 id="university-band-title">Университеты для вашего будущего</h2>
+        <h2 id="university-band-title">
+          Университеты для вашего <em className="heading-accent">будущего</em>
+        </h2>
       </Reveal>
       <div className="university-marquee" tabIndex={0} aria-label="Университеты Китая. Фокус на ленте приостанавливает движение.">
         <div className="university-track">

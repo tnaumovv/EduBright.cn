@@ -34,7 +34,9 @@ export default function StudentStory() {
     <section className="screen-section student-story" id="student-story" aria-labelledby="student-story-title">
       <div className="container">
         <Reveal className="section-heading">
-          <h2 className="eyebrow" id="student-story-title">Истории наших студентов</h2>
+          <h2 className="eyebrow" id="student-story-title">
+            Истории наших <em className="heading-accent">студентов</em>
+          </h2>
         </Reveal>
         <Reveal>
           <CircularTestimonials testimonials={students} autoplay={true} />

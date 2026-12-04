@@ -20,7 +20,9 @@ export default function FAQ() {
           <Tabs.Root className="faq-shell" defaultValue={faqCategories[0].id}>
             <div className="faq-top">
               <p className="eyebrow">Ответы на ваши вопросы</p>
-              <h2 id="faq-title">Есть вопросы об учёбе в Китае?</h2>
+              <h2 id="faq-title">
+                Есть вопросы об учёбе <em className="heading-accent">в Китае</em>?
+              </h2>
               <p className="faq-intro">
                 Поступление, язык и переезд — начните с того, что важно вам.
               </p>

@@ -20,7 +20,7 @@ export default function Consultation() {
               <br />
               начинаются
               <br />
-              <span>с разговора.</span>
+              <em className="heading-accent">с разговора.</em>
             </h2>
             <p className="consultation-lead">
               Расскажите о своей цели, а мы подскажем подходящие программы и

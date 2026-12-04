@@ -83,7 +83,7 @@ export default function Hero() {
       )}
       <div className="container landing-hero-content">
         <h1 id="hero-title">
-          Учёба в Китае.<br />
+          Учёба <em className="heading-accent">в Китае</em>.<br />
           <span>От выбора до поступления.</span>
         </h1>
         <p className="landing-hero-lead">

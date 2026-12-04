@@ -20,7 +20,7 @@ export default function Footer() {
           ))}
         </div>
         <div className="meadow-invitation">
-          <h2>Ваш путь <em>в Китай</em><br />начинается здесь.</h2>
+          <h2>Ваш путь <em className="heading-accent">в Китай</em><br />начинается здесь.</h2>
         </div>
       </div>
       <div className="container footer-content">

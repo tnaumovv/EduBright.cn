@@ -69,12 +69,7 @@
   font-weight: 500;
   letter-spacing: -0.062em;
   line-height: 1.03;
-}
-
-.meadow-invitation em {
-  font-family: Georgia, serif;
-  font-weight: 400;
-  letter-spacing: -0.04em;
+  text-wrap: balance;
 }
 
 .site-footer .footer-content {
@@ -318,6 +313,10 @@
 }
 
 @media (max-width: 32rem) {
+  .meadow-invitation h2 {
+    font-size: clamp(2rem, 10vw, 2.45rem);
+  }
+
   .landing-hero-actions {
     display: grid;
     grid-template-columns: minmax(0, 1fr);

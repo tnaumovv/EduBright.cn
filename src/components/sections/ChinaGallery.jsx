@@ -9,7 +9,9 @@ export default function ChinaGallery() {
       <div className="container">
         <Reveal className="china-copy">
           <p className="eyebrow">Жизнь за пределами кампуса</p>
-          <h2 id="china-title">Откройте свой <span>Китай.</span></h2>
+          <h2 id="china-title">
+            Откройте свой <em className="heading-accent">Китай.</em>
+          </h2>
           <p className="china-lead">
             Огни Шанхая, улицы Пекина и новые места, которые станут частью вашей студенческой жизни.
           </p>

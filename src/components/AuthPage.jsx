@@ -55,26 +55,26 @@ function getRecoveryAuth() {
 const forms = {
   login: {
     icon: GraduationCap,
-    title: 'Вход в аккаунт',
+    title: ['Вход', 'в аккаунт'],
     description: 'Войдите, чтобы перейти на учебную платформу.',
     submit: 'Войти',
   },
   register: {
     icon: UserRoundPlus,
-    title: 'Создать аккаунт',
+    title: ['Создать', 'аккаунт'],
     description: 'Укажите электронную почту и придумайте пароль.',
     step: 'Шаг 1 из 2',
     submit: 'Продолжить',
   },
   recovery: {
     icon: KeyRound,
-    title: 'Сброс пароля',
+    title: ['Сброс', 'пароля'],
     description: 'Укажите почту, с которой вы зарегистрировались.',
     submit: 'Получить ссылку',
   },
   reset: {
     icon: KeyRound,
-    title: 'Новый пароль',
+    title: ['Новый', 'пароль'],
     description: 'Придумайте пароль для своего аккаунта.',
     submit: 'Сохранить пароль',
   },
@@ -281,12 +281,15 @@ function AuthForm({ screen }) {
     )
   }
 
-  const { submit, ...heading } = forms[screen]
+  const { submit, title: [titleStart, titleAccent], ...heading } = forms[screen]
   const showGoogle = screen === 'login' || screen === 'register'
 
   return (
     <>
-      <CardHeader {...heading} />
+      <CardHeader
+        {...heading}
+        title={<>{titleStart}{' '}<em className="heading-accent">{titleAccent}</em></>}
+      />
       <form method="post" className="auth-form" onSubmit={handleSubmit}
         onInput={screen === 'register' ? clearPasswordMismatch : undefined}>
         <fieldset disabled={!auth || Boolean(pending)}>
@@ -397,7 +400,7 @@ export default function AuthPage({ screen }) {
   const returning = screen === 'callback' || screen === 'reset'
 
   useEffect(() => {
-    const title = screen === 'onboarding' ? 'Профиль ученика' : forms[screen]?.title ?? 'Вход'
+    const title = screen === 'onboarding' ? 'Профиль ученика' : forms[screen]?.title.join(' ') ?? 'Вход'
     document.title = `${title} · EduBright`
   }, [screen])
 

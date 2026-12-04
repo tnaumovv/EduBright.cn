@@ -133,6 +133,14 @@ h3 {
   overflow-wrap: anywhere;
 }
 
+.heading-accent {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size-adjust: none;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.04em;
+}
+
 svg {
   flex-shrink: 0;
 }
@@ -393,7 +401,7 @@ svg {
   flex-shrink: 0;
 }
 
-.section-heading h2 span {
+.journey .section-heading h2 .heading-accent {
   color: var(--muted);
 }
 
@@ -1667,7 +1675,7 @@ svg {
   letter-spacing: -0.05em;
 }
 
-.consultation-copy h2 span {
+.consultation-copy h2 .heading-accent {
   color: var(--red);
 }
 
@@ -3179,7 +3187,7 @@ svg {
   text-wrap: balance;
 }
 
-.china-copy h2 span {
+.china-copy h2 .heading-accent {
   color: var(--red);
 }
 

@@ -21,7 +21,7 @@ export default function Journey() {
           <div>
             <p className="eyebrow">Рядом на каждом этапе</p>
             <h2 id="journey-title">
-              Большая цель. <span>Понятные шаги.</span>
+              Большая цель. <em className="heading-accent">Понятные шаги.</em>
             </h2>
           </div>
           <p>

@@ -17,7 +17,9 @@ export default function Programs() {
         <Reveal className="section-heading">
           <div>
             <p className="eyebrow">Направления обучения</p>
-            <h2 id="programs-title">С чего начнётся ваш путь?</h2>
+            <h2 id="programs-title">
+              С чего начнётся <em className="heading-accent">ваш путь</em>?
+            </h2>
           </div>
           <p>
             От первых слов на китайском

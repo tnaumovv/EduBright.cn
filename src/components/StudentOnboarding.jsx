@@ -117,8 +117,12 @@ export default function StudentOnboarding({ client, onComplete }) {
 
   return (
     <>
-      <CardHeader icon={UserRound} step="Шаг 2 из 2" title="Профиль ученика"
-        description="Имя и фамилия помогут преподавателю найти вас на учебной платформе." />
+      <CardHeader
+        icon={UserRound}
+        step="Шаг 2 из 2"
+        title={<>Профиль <em className="heading-accent">ученика</em></>}
+        description="Имя и фамилия помогут преподавателю найти вас на учебной платформе."
+      />
       <form method="post" className="auth-form" onSubmit={handleSubmit}>
         <fieldset disabled={submitting}>
           {fields.map((field) => <ProfileField key={field.name} {...field} />)}
