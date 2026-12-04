@@ -7,7 +7,7 @@ const LEAF_BURST_MS = 4800
 
 export default function Hero() {
   const heroRef = useRef(null)
-  const [leavesFalling, setLeavesFalling] = useState(false)
+  const [leafBurst, setLeafBurst] = useState(null)
 
   useEffect(() => {
     const hero = heroRef.current
@@ -15,7 +15,23 @@ export default function Hero() {
     let lastY = Math.max(0, window.scrollY)
     let lastTime = performance.now()
     let upwardSpeed = 0
+    let activeBurst = null
     let burstTimer = null
+
+    function isHeroVisible() {
+      return hero.getBoundingClientRect().bottom >= window.innerHeight / 2
+    }
+
+    function startLeafBurst(trigger) {
+      window.clearTimeout(burstTimer)
+      activeBurst = trigger
+      setLeafBurst(trigger)
+      burstTimer = window.setTimeout(() => {
+        activeBurst = null
+        burstTimer = null
+        setLeafBurst(null)
+      }, LEAF_BURST_MS)
+    }
 
     function onScroll() {
       const now = performance.now()
@@ -32,19 +48,19 @@ export default function Hero() {
       }
 
       upwardSpeed = (upwardSpeed + distanceUp / Math.max(8, elapsed)) / 2
-      if (!motionAllowed.matches || burstTimer !== null || upwardSpeed < FAST_SCROLL_PX_PER_MS) return
-      if (hero.getBoundingClientRect().bottom < window.innerHeight / 2) return
-
-      setLeavesFalling(true)
-      burstTimer = window.setTimeout(() => {
-        burstTimer = null
-        setLeavesFalling(false)
-      }, LEAF_BURST_MS)
+      if (!motionAllowed.matches || activeBurst === 'scroll' || upwardSpeed < FAST_SCROLL_PX_PER_MS) return
+      if (isHeroVisible()) startLeafBurst('scroll')
     }
+
+    // The landing page positions deep links before the first frame.
+    const openingFrame = window.requestAnimationFrame(() => {
+      if (motionAllowed.matches && isHeroVisible()) startLeafBurst('opening')
+    })
 
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => {
       window.removeEventListener('scroll', onScroll)
+      window.cancelAnimationFrame(openingFrame)
       window.clearTimeout(burstTimer)
     }
   }, [])
@@ -60,8 +76,8 @@ export default function Hero() {
           fetchpriority="high"
         />
       </div>
-      {leavesFalling && (
-        <div className="landing-hero-leaves" aria-hidden="true">
+      {leafBurst && (
+        <div key={leafBurst} className="landing-hero-leaves" aria-hidden="true">
           {Array.from({ length: 8 }, (_, index) => <span key={index} />)}
         </div>
       )}
