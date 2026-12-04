@@ -1,6 +1,7 @@
 export const AUTH_PATHS = {
   login: '/login',
   register: '/register',
+  onboarding: '/onboarding',
   recovery: '/forgot-password',
   reset: '/reset-password',
   callback: '/auth/callback',

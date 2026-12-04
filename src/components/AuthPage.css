@@ -81,6 +81,13 @@
   text-align: center;
 }
 
+.auth-step {
+  margin-block-end: 4px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
 .auth-mark {
   display: grid;
   place-items: center;

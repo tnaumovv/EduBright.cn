@@ -1,15 +1,17 @@
 import { createClient } from '@supabase/supabase-js'
 import {
-  ArrowRight, ArrowUpRight, Eye, EyeOff, GraduationCap, KeyRound,
+  ArrowRight, Eye, EyeOff, GraduationCap, KeyRound,
   LockKeyhole, Mail, UserRoundPlus,
 } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { AUTH_PATHS, completeAuthReturn, getPublicAuthConfig } from '../lib/auth'
+import { AuthStatus, CardHeader } from './AuthCardContent'
 import { Brand } from './Header'
+import StudentOnboarding from './StudentOnboarding'
 import './AuthPage.css'
 
 const config = getPublicAuthConfig(import.meta.env)
-function createAuth(options = {}) {
+function createAuthClient(options = {}) {
   if (!config.supabaseUrl || !config.publishableKey) return null
 
   return createClient(config.supabaseUrl, config.publishableKey, {
@@ -19,10 +21,11 @@ function createAuth(options = {}) {
       experimental: { appendPkceFlowIdToRedirects: true },
       ...options,
     },
-  }).auth
+  })
 }
 
-const auth = createAuth()
+const client = createAuthClient()
+const auth = client?.auth
 let recoveryAuth
 
 function getRecoveryAuth() {
@@ -31,7 +34,7 @@ function getRecoveryAuth() {
   const tabSession = new Map()
   // The email can open in another tab. Share the verifier, but bind password updates to this tab's session.
   const shared = (key) => key.endsWith('-code-verifier')
-  recoveryAuth = createAuth({
+  recoveryAuth = createAuthClient({
     storageKey: 'edubright-password-recovery',
     autoRefreshToken: false,
     storage: {
@@ -45,7 +48,7 @@ function getRecoveryAuth() {
         else tabSession.delete(key)
       },
     },
-  })
+  }).auth
   return recoveryAuth
 }
 
@@ -59,8 +62,9 @@ const forms = {
   register: {
     icon: UserRoundPlus,
     title: 'Создать аккаунт',
-    description: 'Зарегистрируйтесь, чтобы начать учиться онлайн.',
-    submit: 'Зарегистрироваться',
+    description: 'Укажите электронную почту и придумайте пароль.',
+    step: 'Шаг 1 из 2',
+    submit: 'Продолжить',
   },
   recovery: {
     icon: KeyRound,
@@ -78,7 +82,7 @@ const forms = {
 
 const notices = {
   unavailable: 'Вход пока недоступен. Попробуйте позже.',
-  confirm: 'Если на эту почту можно зарегистрировать аккаунт, мы отправим ссылку для подтверждения. Откройте её в этом же браузере.',
+  confirm: 'Если на эту почту можно зарегистрировать аккаунт, мы отправим ссылку для подтверждения. Откройте её в этом же браузере, чтобы заполнить профиль.',
   recovery: 'Если к этой почте привязан аккаунт, мы отправим ссылку для сброса пароля. Откройте её в этом же браузере.',
 }
 
@@ -109,42 +113,6 @@ function openLearningPlatform() {
   return true
 }
 
-function CardHeader({ icon: Icon, title, description }) {
-  return (
-    <header className="auth-card-heading">
-      <span className="auth-mark" aria-hidden="true"><Icon size={23} /></span>
-      <h1 id="auth-title">{title}</h1>
-      {description && <p>{description}</p>}
-    </header>
-  )
-}
-
-function AuthStatus({ icon = Mail, title, description, href, action }) {
-  const heading = useRef(null)
-  useEffect(() => {
-    heading.current?.focus({ preventScroll: true })
-  }, [])
-
-  return (
-    <div ref={heading} tabIndex={-1} className="auth-status" aria-labelledby="auth-title" aria-live="polite">
-      <CardHeader icon={icon} title={title} description={description} />
-      {href && <a className="auth-primary" href={href}>{action} <ArrowRight size={17} aria-hidden="true" /></a>}
-    </div>
-  )
-}
-
-function SignedInStatus() {
-  return (
-    <AuthStatus
-      icon={ArrowUpRight}
-      title="Вы вошли в аккаунт"
-      description="Ссылка на учебную платформу пока недоступна."
-      href="/"
-      action="На главную"
-    />
-  )
-}
-
 function EmailField({ inputId }) {
   return (
     <div className="auth-field">
@@ -166,41 +134,45 @@ function EmailField({ inputId }) {
   )
 }
 
-function PasswordField({ screen }) {
+function PasswordField({ screen, confirmation = false }) {
   const [visible, setVisible] = useState(false)
-  const inputId = `auth-${screen}-password`
+  const fieldName = confirmation ? 'passwordConfirmation' : 'password'
+  const inputId = `auth-${screen}-${fieldName}`
   const isLogin = screen === 'login'
+  const hasHint = !isLogin && !confirmation
+  const label = confirmation ? 'Повторите пароль' : screen === 'reset' ? 'Новый пароль' : 'Пароль'
+  const visibilityLabel = confirmation ? 'повтор пароля' : 'пароль'
   const EyeIcon = visible ? EyeOff : Eye
 
   return (
     <div className="auth-field">
       <div className="auth-field-heading">
-        <label htmlFor={inputId}>{screen === 'reset' ? 'Новый пароль' : 'Пароль'}</label>
+        <label htmlFor={inputId}>{label}</label>
         {isLogin && <a href={AUTH_PATHS.recovery}>Забыли пароль?</a>}
       </div>
       <div className="auth-input-wrap auth-password">
         <LockKeyhole size={17} className="auth-field-icon" aria-hidden="true" />
         <input
           id={inputId}
-          name="password"
+          name={fieldName}
           type={visible ? 'text' : 'password'}
           autoComplete={isLogin ? 'current-password' : 'new-password'}
-          minLength={isLogin ? undefined : 8}
-          aria-describedby={isLogin ? undefined : 'auth-password-hint'}
-          placeholder={isLogin ? 'Введите пароль' : 'Придумайте пароль'}
+          minLength={hasHint ? 8 : undefined}
+          aria-describedby={hasHint ? 'auth-password-hint' : undefined}
+          placeholder={isLogin ? 'Введите пароль' : confirmation ? undefined : 'Придумайте пароль'}
           required
         />
         <button
           className="auth-eye"
           type="button"
           aria-controls={inputId}
-          aria-label={visible ? 'Скрыть пароль' : 'Показать пароль'}
+          aria-label={`${visible ? 'Скрыть' : 'Показать'} ${visibilityLabel}`}
           onClick={() => setVisible(!visible)}
         >
           <EyeIcon size={17} aria-hidden="true" />
         </button>
       </div>
-      {!isLogin && <small id="auth-password-hint">Не менее 8 символов</small>}
+      {hasHint && <small id="auth-password-hint">Не менее 8 символов</small>}
     </div>
   )
 }
@@ -250,7 +222,10 @@ function AuthForm({ screen }) {
 
     try {
       const result = await operation()
-      if (result === 'signed-in' && openLearningPlatform()) return
+      if (result === 'signed-in') {
+        window.location.replace(AUTH_PATHS.onboarding)
+        return
+      }
       if (result) setOutcome(result)
     } catch (error) {
       setFeedback(authErrorMessage(error, action))
@@ -262,7 +237,18 @@ function AuthForm({ screen }) {
   function handleSubmit(event) {
     event.preventDefault()
     const form = event.currentTarget
+    if (screen === 'register') {
+      const { password, passwordConfirmation } = form.elements
+      passwordConfirmation.setCustomValidity(password.value === passwordConfirmation.value ? '' : 'Пароли не совпадают.')
+      if (!passwordConfirmation.reportValidity()) return
+    }
     void run('credentials', () => submitCredentials(screen, form))
+  }
+
+  function clearPasswordMismatch(event) {
+    if (event.target.name === 'password' || event.target.name === 'passwordConfirmation') {
+      event.currentTarget.elements.passwordConfirmation.setCustomValidity('')
+    }
   }
 
   function handleGoogle() {
@@ -273,7 +259,6 @@ function AuthForm({ screen }) {
     })
   }
 
-  if (outcome === 'signed-in') return <SignedInStatus />
   if (outcome === 'password-changed') {
     return (
       <AuthStatus
@@ -302,10 +287,12 @@ function AuthForm({ screen }) {
   return (
     <>
       <CardHeader {...heading} />
-      <form method="post" className="auth-form" onSubmit={handleSubmit}>
+      <form method="post" className="auth-form" onSubmit={handleSubmit}
+        onInput={screen === 'register' ? clearPasswordMismatch : undefined}>
         <fieldset disabled={!auth || Boolean(pending)}>
           {screen !== 'reset' && <EmailField inputId={`auth-${screen}-email`} />}
           {screen !== 'recovery' && <PasswordField screen={screen} />}
+          {screen === 'register' && <PasswordField screen={screen} confirmation />}
           <button className="auth-primary" type="submit">
             {pending === 'credentials' ? 'Подождите…' : submit}
             <ArrowRight size={17} aria-hidden="true" />
@@ -354,7 +341,10 @@ function AuthReturn({ screen }) {
 
     exchange.current.then((outcome) => {
       if (!active) return
-      if (outcome === 'signed-in' && openLearningPlatform()) return
+      if (outcome === 'signed-in') {
+        window.location.replace(AUTH_PATHS.onboarding)
+        return
+      }
       setResult(outcome)
     })
 
@@ -362,7 +352,6 @@ function AuthReturn({ screen }) {
   }, [screen])
 
   if (result === 'reset-ready') return <AuthForm screen="reset" />
-  if (result === 'signed-in') return <SignedInStatus />
   if (result === 'pending') {
     return (
       <AuthStatus icon={KeyRound} title="Проверяем вход" description="Подождите немного." />
@@ -408,8 +397,28 @@ export default function AuthPage({ screen }) {
   const returning = screen === 'callback' || screen === 'reset'
 
   useEffect(() => {
-    document.title = `${forms[screen]?.title ?? 'Вход'} · EduBright`
+    const title = screen === 'onboarding' ? 'Профиль ученика' : forms[screen]?.title ?? 'Вход'
+    document.title = `${title} · EduBright`
   }, [screen])
+
+  let content
+  if (screen === 'onboarding') {
+    content = <StudentOnboarding client={client} onComplete={openLearningPlatform} />
+  } else if (!returning) {
+    content = <AuthForm screen={screen} />
+  } else if (auth) {
+    content = <AuthReturn screen={screen} />
+  } else {
+    content = (
+      <AuthStatus
+        icon={KeyRound}
+        title="Вход недоступен"
+        description={notices.unavailable}
+        href={AUTH_PATHS.login}
+        action="Ко входу"
+      />
+    )
+  }
 
   return (
     <div className="auth-screen">
@@ -426,17 +435,7 @@ export default function AuthPage({ screen }) {
       </header>
       <main className="auth-main">
         <section className="auth-card" aria-labelledby="auth-title">
-          {!returning && <AuthForm screen={screen} />}
-          {returning && auth && <AuthReturn screen={screen} />}
-          {returning && !auth && (
-            <AuthStatus
-              icon={KeyRound}
-              title="Вход недоступен"
-              description={notices.unavailable}
-              href={AUTH_PATHS.login}
-              action="Ко входу"
-            />
-          )}
+          {content}
         </section>
       </main>
     </div>
